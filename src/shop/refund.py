@@ -1,5 +1,7 @@
 """Refunds for the shop. Fixture for the iotxing lab, not a real merchant."""
 
+from shop import audit
+
 REFUNDABLE = {"paid"}
 
 
