@@ -1,0 +1,10 @@
+"""Refunds for the shop. Fixture for the iotxing lab, not a real merchant."""
+
+REFUNDABLE = {"paid"}
+
+
+def refund_order(order):
+    # status: paid / shipped / delivered / refunded
+    if order["status"] not in REFUNDABLE:
+        raise ValueError(f"cannot refund order in status {order['status']}")
+    return {"order_id": order["id"], "refund_cents": order["paid_cents"]}
