@@ -3,8 +3,10 @@
 REFUNDABLE = {"paid"}
 
 
-def refund_order(order):
+def refund_order(order, amount_cents=None):
     # status: paid / shipped / delivered / refunded
     if order["status"] not in REFUNDABLE:
         raise ValueError(f"cannot refund order in status {order['status']}")
-    return {"order_id": order["id"], "refund_cents": order["paid_cents"]}
+    if amount_cents is None:
+        amount_cents = order["paid_cents"]
+    return {"order_id": order["id"], "refund_cents": amount_cents}
